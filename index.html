@@ -41,24 +41,22 @@
       padding: 0;
     }
 
-    /* Sticky Swiss Editorial Header */
+    /* Swiss Editorial Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       padding: 16px var(--pad-x) 20px;
     }
 
     .header-identity {
       display: flex;
       flex-direction: column;
-      gap: 0;
+      gap: 10px;
     }
 
     .brand {
       font-weight: 400;
       color: var(--fg);
+      align-self: flex-start;
     }
 
     .contact {
@@ -72,7 +70,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 18px;
+      margin-top: 28px;
     }
 
     .nav-left {
@@ -114,7 +112,7 @@
 
     .project-meta {
       position: sticky;
-      top: 120px;
+      top: 24px;
     }
 
     .project-title {
@@ -345,6 +343,9 @@
 
     /* Responsive Mobile */
     @media (max-width: 820px) {
+      :root {
+        --pad-x: 10px;
+      }
       .project {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -366,15 +367,16 @@
 
   <header>
     <div class="header-identity">
-      <a href="#interior" class="brand" data-view="interior">yongjunyu</a>
+      <a href="#home" class="brand" data-view="home">yongjunyu</a>
       <div class="contact">
+        <span>Seoul, South Korea</span>
         <a href="mailto:contact@yongjunyu.kr">contact@yongjunyu.kr</a>
       </div>
     </div>
 
     <div class="header-nav">
       <nav class="nav-left" aria-label="Primary">
-        <button class="nav-btn active" data-view="interior">Interior</button>
+        <button class="nav-btn" data-view="interior">Interior</button>
         <button class="nav-btn" data-view="branding">Branding</button>
       </nav>
       <button class="nav-btn" data-view="index">Index</button>
@@ -382,8 +384,11 @@
   </header>
 
   <main>
+    <!-- HOME VIEW (BLANK START PAGE) -->
+    <section id="view-home" class="view active"></section>
+
     <!-- INTERIOR VIEW -->
-    <section id="view-interior" class="view active">
+    <section id="view-interior" class="view">
       <div class="project-list">
 
         <article class="project" id="proj-lab29">
@@ -468,6 +473,7 @@
   <script>
     const navButtons = document.querySelectorAll('[data-view]');
     const views = {
+      home: document.getElementById('view-home'),
       interior: document.getElementById('view-interior'),
       branding: document.getElementById('view-branding'),
       index: document.getElementById('view-index'),

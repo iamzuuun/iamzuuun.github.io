@@ -184,7 +184,7 @@
     .slider-slide {
       flex: 0 0 100%;
       width: 100%;
-      height: clamp(440px, 72vh, 720px);
+      aspect-ratio: 1463 / 2048;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -192,9 +192,8 @@
 
     .slider-slide img {
       display: block;
-      width: auto;
+      width: 100%;
       height: auto;
-      max-width: 100%;
       max-height: 100%;
       object-fit: contain;
       user-select: none;
@@ -352,9 +351,6 @@
       }
       .project-meta { position: static; }
       .project-list { gap: 68px; }
-      .slider-slide {
-        height: clamp(360px, 60vh, 520px);
-      }
       .index-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px 12px;
@@ -523,7 +519,7 @@
       const total = slides.length;
 
       function go(next) {
-        idx = (next + total) % total;
+        idx = Math.max(0, Math.min(total - 1, next));
         track.style.transform = `translateX(-${idx * 100}%)`;
       }
 
@@ -572,7 +568,11 @@
       document.body.style.overflow = '';
     }
 
-    closeBtn.addEventListener('click', closeModal);
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeModal();
+    });
+    modal.addEventListener('click', closeModal);
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
     });

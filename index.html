@@ -188,6 +188,10 @@
       justify-content: center;
     }
 
+    .slider-wrap[data-project="solution-dosan"] .slider-slide {
+      aspect-ratio: 2 / 3;
+    }
+
     .slider-slide img {
       display: block;
       width: 100%;
@@ -423,6 +427,39 @@
           </div>
         </article>
 
+        <article class="project" id="proj-solution-dosan">
+          <div class="project-meta">
+            <h2 class="project-title">SOLUTION DOSAN</h2>
+            <div class="project-specs">
+              <span>Dermatology Clinic</span>
+              <span>171.0m²</span>
+              <span>Seoul, 2025</span>
+            </div>
+            <button class="toggle-btn" aria-expanded="false" aria-label="Toggle details">+</button>
+            <div class="project-details">
+              <span><strong>Team</strong> Min Hwiwon</span>
+              <span><strong>Photo</strong> Yang Sungmo</span>
+            </div>
+          </div>
+
+          <div class="slider-wrap" data-project="solution-dosan">
+            <div class="slider-viewport" title="드래그하여 넘기거나 클릭하면 에디토리얼 전체 보기가 열립니다">
+              <div class="slider-track">
+                <div class="slider-slide"><img src="assets/solution-dosan/01.jpg" alt="SOLUTION DOSAN 01" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/02.jpg" alt="SOLUTION DOSAN 02" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/03.jpg" alt="SOLUTION DOSAN 03" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/04.jpg" alt="SOLUTION DOSAN 04" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/05.jpg" alt="SOLUTION DOSAN 05" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/06.jpg" alt="SOLUTION DOSAN 06" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/07.jpg" alt="SOLUTION DOSAN 07" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/08.jpg" alt="SOLUTION DOSAN 08" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/09.jpg" alt="SOLUTION DOSAN 09" /></div>
+                <div class="slider-slide"><img src="assets/solution-dosan/10.jpg" alt="SOLUTION DOSAN 10" /></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -446,28 +483,28 @@
           </div>
           <span class="index-card-sub">Plastic Surgery · 267.9m²</span>
         </div>
+
+        <div class="index-card" data-jump="interior" data-target="proj-solution-dosan">
+          <div class="index-thumb">
+            <img src="assets/solution-dosan/01.jpg" alt="SOLUTION DOSAN" />
+          </div>
+          <div class="index-card-meta">
+            <span>SOLUTION DOSAN</span>
+            <span class="index-card-sub">2025</span>
+          </div>
+          <span class="index-card-sub">Dermatology Clinic · 171.0m²</span>
+        </div>
       </div>
     </section>
   </main>
 
   <!-- EDITORIAL VERTICAL SCROLL POPUP -->
-  <div id="editorial-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-label="Lab29 Editorial">
+  <div id="editorial-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-label="Editorial Gallery">
     <div class="editorial-header">
       <button class="editorial-close" id="editorial-close" aria-label="Close">×</button>
     </div>
 
-    <div class="editorial-canvas">
-      <figure class="ed-item ed-1"><img src="assets/lab29/01.jpg" alt="Lab29 01" /></figure>
-      <figure class="ed-item ed-2"><img src="assets/lab29/02.jpg" alt="Lab29 02" /></figure>
-      <figure class="ed-item ed-3"><img src="assets/lab29/03.jpg" alt="Lab29 03" /></figure>
-      <figure class="ed-item ed-4"><img src="assets/lab29/04.jpg" alt="Lab29 04" /></figure>
-      <figure class="ed-item ed-5"><img src="assets/lab29/05.jpg" alt="Lab29 05" /></figure>
-      <figure class="ed-item ed-6"><img src="assets/lab29/06.jpg" alt="Lab29 06" /></figure>
-      <figure class="ed-item ed-7"><img src="assets/lab29/07.jpg" alt="Lab29 07" /></figure>
-      <figure class="ed-item ed-8"><img src="assets/lab29/08.jpg" alt="Lab29 08" /></figure>
-      <figure class="ed-item ed-9"><img src="assets/lab29/09.jpg" alt="Lab29 09" /></figure>
-      <figure class="ed-item ed-10"><img src="assets/lab29/10.jpg" alt="Lab29 10" /></figure>
-    </div>
+    <div class="editorial-canvas" id="editorial-canvas"></div>
   </div>
 
   <script>
@@ -515,6 +552,7 @@
 
     // Single-photo slider + click-to-open Editorial Modal
     const modal = document.getElementById('editorial-modal');
+    const editorialCanvas = document.getElementById('editorial-canvas');
     const closeBtn = document.getElementById('editorial-close');
 
     document.querySelectorAll('.slider-wrap').forEach((wrap) => {
@@ -563,6 +601,16 @@
 
       viewport.addEventListener('click', () => {
         if (moved) return;
+        editorialCanvas.innerHTML = '';
+        wrap.querySelectorAll('.slider-slide img').forEach((img) => {
+          const fig = document.createElement('figure');
+          fig.className = 'ed-item';
+          const copy = document.createElement('img');
+          copy.src = img.getAttribute('src');
+          copy.alt = img.getAttribute('alt') || '';
+          fig.appendChild(copy);
+          editorialCanvas.appendChild(fig);
+        });
         modal.classList.add('open');
         modal.scrollTop = 0;
         document.body.style.overflow = 'hidden';

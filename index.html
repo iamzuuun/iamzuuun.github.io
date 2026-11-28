@@ -237,14 +237,12 @@
     /* Index Thumbnail Grid */
     .index-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 32px 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .index-card {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
+      display: block;
       cursor: pointer;
     }
 
@@ -257,7 +255,7 @@
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 3 / 4;
       object-fit: cover;
       transition: opacity 0.2s ease;
     }
@@ -365,8 +363,8 @@
       .project-meta { position: static; }
       .project-list { gap: 68px; }
       .index-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px 12px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
       }
       .editorial-canvas {
         padding: 20px var(--pad-x) 96px;
@@ -552,44 +550,24 @@
           <div class="index-thumb">
             <img src="assets/maison-piv/01.jpg" alt="MAISON PIV" />
           </div>
-          <div class="index-card-meta">
-            <span>MAISON PIV</span>
-            <span class="index-card-sub">2026</span>
-          </div>
-          <span class="index-card-sub">Dermatology · 255.1m²</span>
         </div>
 
         <div class="index-card" data-jump="interior" data-target="proj-lab29">
           <div class="index-thumb">
             <img src="assets/lab29/01.jpg" alt="Lab29" />
           </div>
-          <div class="index-card-meta">
-            <span>Lab29</span>
-            <span class="index-card-sub">2026</span>
-          </div>
-          <span class="index-card-sub">Plastic Surgery · 267.9m²</span>
         </div>
 
         <div class="index-card" data-jump="interior" data-target="proj-solution-dosan">
           <div class="index-thumb">
             <img src="assets/solution-dosan/01.jpg" alt="SOLUTION DOSAN" />
           </div>
-          <div class="index-card-meta">
-            <span>SOLUTION DOSAN</span>
-            <span class="index-card-sub">2025</span>
-          </div>
-          <span class="index-card-sub">Dermatology · 171.0m²</span>
         </div>
 
         <div class="index-card" data-jump="interior" data-target="proj-realee-clinic">
           <div class="index-thumb">
             <img src="assets/realee-clinic/01.jpg" alt="Realee Clinic" />
           </div>
-          <div class="index-card-meta">
-            <span>Realee Clinic</span>
-            <span class="index-card-sub">2025</span>
-          </div>
-          <span class="index-card-sub">Plastic Surgery · 193.2m²</span>
         </div>
       </div>
     </section>

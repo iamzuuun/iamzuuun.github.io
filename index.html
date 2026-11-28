@@ -186,8 +186,8 @@
       width: 100%;
       height: clamp(440px, 72vh, 720px);
       display: flex;
-      align-items: flex-start;
-      justify-content: flex-start;
+      align-items: center;
+      justify-content: center;
     }
 
     .slider-slide img {
@@ -310,6 +310,8 @@
 
     .editorial-close {
       color: var(--fg);
+      font-size: 18px;
+      line-height: 1;
       transition: color 0.15s ease;
     }
 
@@ -450,7 +452,7 @@
   <!-- EDITORIAL VERTICAL SCROLL POPUP -->
   <div id="editorial-modal" class="editorial-modal" role="dialog" aria-modal="true" aria-label="Lab29 Editorial">
     <div class="editorial-header">
-      <button class="editorial-close" id="editorial-close">Close ×</button>
+      <button class="editorial-close" id="editorial-close" aria-label="Close">×</button>
     </div>
 
     <div class="editorial-canvas">

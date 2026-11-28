@@ -196,6 +196,10 @@
       aspect-ratio: 3 / 4;
     }
 
+    .slider-wrap[data-project="maison-piv"] .slider-slide {
+      aspect-ratio: 4 / 5;
+    }
+
     .slider-slide img {
       display: block;
       width: 100%;
@@ -399,6 +403,42 @@
     <section id="view-interior" class="view">
       <div class="project-list">
 
+        <article class="project" id="proj-maison-piv">
+          <div class="project-meta">
+            <h2 class="project-title">MAISON PIV</h2>
+            <div class="project-specs">
+              <span>Dermatology</span>
+              <span>255.1m²</span>
+              <span>Seoul, 2026</span>
+            </div>
+            <button class="toggle-btn" aria-expanded="false" aria-label="Toggle details">+</button>
+            <div class="project-details">
+              <span><strong>Photo</strong> Yang Sungmo</span>
+              <span><strong>Artwork</strong> Park Seobo</span>
+            </div>
+          </div>
+
+          <div class="slider-wrap" data-project="maison-piv">
+            <div class="slider-viewport" title="드래그하여 넘기거나 클릭하면 에디토리얼 전체 보기가 열립니다">
+              <div class="slider-track">
+                <div class="slider-slide"><img src="assets/maison-piv/01.jpg" alt="MAISON PIV 01" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/02.jpg" alt="MAISON PIV 02" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/03.jpg" alt="MAISON PIV 03" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/04.jpg" alt="MAISON PIV 04" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/05.jpg" alt="MAISON PIV 05" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/06.jpg" alt="MAISON PIV 06" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/07.jpg" alt="MAISON PIV 07" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/08.jpg" alt="MAISON PIV 08" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/09.jpg" alt="MAISON PIV 09" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/10.jpg" alt="MAISON PIV 10" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/11.jpg" alt="MAISON PIV 11" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/12.jpg" alt="MAISON PIV 12" /></div>
+                <div class="slider-slide"><img src="assets/maison-piv/13.jpg" alt="MAISON PIV 13" /></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article class="project" id="proj-lab29">
           <div class="project-meta">
             <h2 class="project-title">Lab29</h2>
@@ -508,6 +548,17 @@
     <!-- INDEX THUMBNAIL GRID VIEW -->
     <section id="view-index" class="view">
       <div class="index-grid">
+        <div class="index-card" data-jump="interior" data-target="proj-maison-piv">
+          <div class="index-thumb">
+            <img src="assets/maison-piv/01.jpg" alt="MAISON PIV" />
+          </div>
+          <div class="index-card-meta">
+            <span>MAISON PIV</span>
+            <span class="index-card-sub">2026</span>
+          </div>
+          <span class="index-card-sub">Dermatology · 255.1m²</span>
+        </div>
+
         <div class="index-card" data-jump="interior" data-target="proj-lab29">
           <div class="index-thumb">
             <img src="assets/lab29/01.jpg" alt="Lab29" />
